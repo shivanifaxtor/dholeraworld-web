@@ -1,0 +1,310 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * Dholera World design tokens. See docs/design-system.md.
+ * Every text/background pair below is checked for WCAG AA (4.5:1 text,
+ * 3:1 UI) in both themes; change a value only together with its pair.
+ */
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Inverse surface: dark in light theme, light in dark theme (logo tile, footer). */
+  --color-brand-tile: var(--brand-tile);
+  --color-gold: var(--gold);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+
+  /* Unit status. `-soft` is the map fill / badge background, `-strong` the
+     outline and icon, `-foreground` text on the soft fill. */
+  --color-available-soft: var(--available-soft);
+  --color-available-strong: var(--available-strong);
+  --color-available-foreground: var(--available-foreground);
+  --color-hold-soft: var(--hold-soft);
+  --color-hold-strong: var(--hold-strong);
+  --color-hold-foreground: var(--hold-foreground);
+  --color-sold-soft: var(--sold-soft);
+  --color-sold-strong: var(--sold-strong);
+  --color-sold-foreground: var(--sold-foreground);
+
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-display);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+
+  /* Breakpoints: mobile < 640 · tablet 640–1023 · laptop 1024–1439 · desktop ≥ 1440 */
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 90rem;
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  --background: #f8f5ef;
+  --foreground: #17140f;
+  --card: #ffffff;
+  --card-foreground: #17140f;
+  --popover: #ffffff;
+  --popover-foreground: #17140f;
+  --primary: #b65033; /* brand rust, from the DW logo: 5:1 with white text */
+  --primary-foreground: #ffffff;
+  --secondary: #f6e4db;
+  --secondary-foreground: #6e2a17;
+  --muted: #f0ebe1;
+  --muted-foreground: #57503f;
+  --accent: #f0ebe1;
+  --accent-foreground: #17140f;
+  --destructive: #b91c1c;
+  --border: #e2d8c6; /* dividers, card edges (decorative) */
+  --input: #8f8574; /* form fields: 3:1 against card and background */
+  --ring: #b65033;
+
+  --ink: #1f1b18;
+  --ink-foreground: #fbf8f5;
+  --brand-tile: #f6e4db; /* soft rust tint behind brand marks */
+  --gold: #a8462b; /* brand accent (rust): italic accent words, 5:1 on the cream background */
+  --scene-house: #ffffff; /* sample houses in the 3D scenes */
+  --scene-green: #9fd3ad; /* parks and green belts in the 3D scenes */
+  /* Hero 3D viewer: plot tiles by status (Chola-style green / amber / red), filtered-out tiles */
+  --scene-available: #7fd3a1;
+  --scene-hold: #f3c66d;
+  --scene-booked: #ec8a7f;
+  --scene-muted: #d8d0c3;
+
+  --available-soft: #dcfce7;
+  --available-strong: #15803d;
+  --available-foreground: #14532d;
+  --hold-soft: #fef3c7;
+  --hold-strong: #b45309;
+  --hold-foreground: #78350f;
+  --sold-soft: #e7e5e4;
+  --sold-strong: #57534e;
+  --sold-foreground: #292524;
+
+  color-scheme: light;
+}
+
+.dark {
+  --background: #0b0e12;
+  --foreground: #f3efe8;
+  --card: #12161c;
+  --card-foreground: #f3efe8;
+  --popover: #12161c;
+  --popover-foreground: #f3efe8;
+  --primary: #e07a56; /* rust, lifted for the dark background: 6:1 */
+  --primary-foreground: #1a0d08;
+  --secondary: #2a1a14;
+  --secondary-foreground: #f1c9b8;
+  --muted: #161b22;
+  --muted-foreground: #a9afb8;
+  --accent: #1b212a;
+  --accent-foreground: #f3efe8;
+  --destructive: #f87171;
+  --border: #262d37;
+  --input: #6b7380;
+  --ring: #e07a56;
+
+  --ink: #f5f1ec;
+  --ink-foreground: #12100e;
+  --brand-tile: #2a1a14;
+  --gold: #e8906f;
+  --scene-house: #a8a29e;
+  --scene-green: #2f6b45;
+  --scene-available: #7fd3a1;
+  --scene-hold: #f3c66d;
+  --scene-booked: #ec8a7f;
+  --scene-muted: #d8d0c3;
+
+  --available-soft: #0f2e1c;
+  --available-strong: #4ade80;
+  --available-foreground: #bbf7d0;
+  --hold-soft: #33240a;
+  --hold-strong: #fbbf24;
+  --hold-foreground: #fde68a;
+  --sold-soft: #2a2624;
+  --sold-strong: #a8a29e;
+  --sold-foreground: #e7e5e4;
+
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    /* Anchored sections clear the sticky header. */
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-background text-foreground text-base leading-relaxed;
+    font-feature-settings: "tnum" 0;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading text-balance tracking-tight;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+}
+
+@layer utilities {
+  /* Plot numbers, areas and dates line up in columns. */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------------------------------------------------------------- hero 3D viewer */
+@layer components {
+  /* Frosted glass over the 3D scene, from the theme: ivory with dark text in
+     light mode, charcoal with light text in dark mode. */
+  .viewer-glass {
+    background: color-mix(in oklab, var(--background) 74%, transparent);
+    border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
+    backdrop-filter: blur(18px) saturate(1.2);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2);
+    box-shadow: 0 10px 40px -14px rgb(0 0 0 / 0.35);
+    color: var(--foreground);
+  }
+  .viewer-glass-solid {
+    background: color-mix(in oklab, var(--background) 92%, transparent);
+  }
+  .viewer-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.4rem 0.85rem 0.4rem 0.45rem;
+    font: 500 0.8rem/1.2 var(--font-body), system-ui, sans-serif;
+    color: var(--foreground);
+    background: color-mix(in oklab, var(--card) 88%, transparent);
+    border: 1px solid color-mix(in oklab, var(--foreground) 14%, transparent);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 6px 20px -8px rgb(0 0 0 / 0.5);
+  }
+  .viewer-chip-badge {
+    display: grid;
+    place-items: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 9999px;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font-size: 0.68rem;
+    font-weight: 700;
+  }
+  .viewer-chip-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: translateY(-50%);
+  }
+  .viewer-chip-stem {
+    width: 1px;
+    height: 1.6rem;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    position: relative;
+  }
+  .viewer-chip-stem::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: -3px;
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background: var(--gold);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--gold) 25%, transparent);
+  }
+  .viewer-range {
+    appearance: none;
+    height: 4px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #f3b46b, #fbe3b0 50%, #f08a4b);
+  }
+  .viewer-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    background: #fff;
+    border: 3px solid var(--gold);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
+    cursor: grab;
+  }
+  .viewer-range::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    background: #fff;
+    border: 3px solid var(--gold);
+  }
+}
+
+/* Brand loading screen (BrandLoader). */
+@keyframes brand-breathe {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.72; transform: scale(0.96); }
+}
+@keyframes brand-bar {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}

@@ -1,0 +1,10 @@
+{
+  "$comment": "Demo mode shows sample data where real data does not exist yet. Turn it off here, or with DEMO_MODE=false in the environment. Everything under data-src/demo is sample data.",
+  "$todo": [
+    "TODO(DEMO-REPLACE): Everything in data-src/demo is SAMPLE data. Set enabled=false (or DEMO_MODE=false) once real status comes from the ERP."
+  ],
+  "enabled": true,
+  "badge": "Demo",
+  "badgeTitle": "Sample data for demonstration",
+  "notice": "Concept demo: the 3D scenes and plot statuses marked Demo use sample data."
+}

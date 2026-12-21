@@ -1,0 +1,66 @@
+{
+  "$comment": "Hero 3D flight. Points are site metres from the layout data: [x, height, y] (x east, y north, origin bottom-left). It arrives over the entrance gate, runs along the 12 m spine road and rises to the overview the visitor then controls. Then, like a drone, it circles the whole site (drone.turns) before handing over.",
+  "projectId": "dwc-2",
+  "model": null,
+  "poster": null,
+  "cameraPath": [
+    [
+      -420,
+      300,
+      40
+    ],
+    [
+      -90,
+      110,
+      110
+    ],
+    [
+      110,
+      48,
+      104
+    ],
+    [
+      330,
+      60,
+      78
+    ],
+    [
+      150,
+      470,
+      -290
+    ]
+  ],
+  "lookAt": [
+    [
+      41,
+      0,
+      132
+    ],
+    [
+      120,
+      0,
+      120
+    ],
+    [
+      300,
+      0,
+      114
+    ],
+    [
+      420,
+      0,
+      190
+    ],
+    [
+      215,
+      0,
+      190
+    ]
+  ],
+  "durationS": 10,
+  "sunHour": 15.75,
+  "drone": {
+    "turns": 1,
+    "secondsPerTurn": 26
+  }
+}

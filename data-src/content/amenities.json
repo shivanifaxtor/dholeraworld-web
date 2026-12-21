@@ -1,0 +1,68 @@
+{
+  "$source": "Amenity names from the Dream World City and Dream World City - 2 pages on the reference site (design reference only) (read 21 Dec 2026). Icon keys map to the app's icon set.",
+  "$todo": [
+    "TODO(DEMO-REPLACE): Amenity list and positions are sample data. Confirm with the client."
+  ],
+  "amenities": [
+    {
+      "id": "community-hall",
+      "name": "Community hall",
+      "description": null,
+      "icon": "building"
+    },
+    {
+      "id": "open-air-fitness-zone",
+      "name": "Open-air fitness zone",
+      "description": null,
+      "icon": "activity"
+    },
+    {
+      "id": "outdoor-gym",
+      "name": "Outdoor gym",
+      "description": null,
+      "icon": "dumbbell"
+    },
+    {
+      "id": "residents-pavilion",
+      "name": "Residents' pavilion",
+      "description": null,
+      "icon": "tent"
+    },
+    {
+      "id": "landscaped-greens",
+      "name": "Landscaped green spaces",
+      "description": null,
+      "icon": "trees"
+    },
+    {
+      "id": "smart-home",
+      "name": "Smart home automation",
+      "description": null,
+      "icon": "house-wifi"
+    },
+    {
+      "id": "security",
+      "name": "24/7 security",
+      "description": null,
+      "icon": "shield-check"
+    },
+    {
+      "id": "recreation",
+      "name": "Recreational spaces",
+      "description": null,
+      "icon": "volleyball"
+    },
+    {
+      "id": "solar",
+      "name": "Solar power",
+      "description": null,
+      "icon": "sun"
+    },
+    {
+      "id": "rainwater",
+      "name": "Rainwater harvesting",
+      "description": null,
+      "icon": "droplets"
+    }
+  ]
+}

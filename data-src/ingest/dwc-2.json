@@ -1,0 +1,43 @@
+{
+  "$comment": "Ingestion config for Dream World City - 2. Read by scripts/ingest/build_dataset.py. Paths are relative to the repo root.",
+  "$todo": [
+    "TODO(DEMO-REPLACE): Plots 294, 301 and 302: Excel area differs from CAD. Client must confirm the correct area. Plots 244 and 248: outline closed by script."
+  ],
+  "projectId": "dwc-2",
+  "plotIdPrefix": "DWC2-",
+  "plotIdDigits": 3,
+  "unitType": "plot",
+  "defaultStatus": "Available",
+  "inventoryAsOf": "2026-12-20",
+  "sources": {
+    "dwg": "assets/DREAM_WORLD_CITY-II.dwg",
+    "xlsx": "assets/DWC-II_20.12.26.xlsx"
+  },
+  "excelColumns": {
+    "plotNo": "Plot NO",
+    "areaSqYd": "SQ.YDS",
+    "plc": "PLC",
+    "surveyNo": "Survey No",
+    "facing": "Facing"
+  },
+  "cad": {
+    "plotLabelPattern": "^\\d{1,3}$",
+    "plotLabelHeight": 2.46,
+    "commonPlotLabelPattern": "^(CP|COMMON PLOT)-\\d+",
+    "roadLabelPattern": "^([\\d.]+)\\s*mt\\s*\\.\\s*wide road$",
+    "greenHatchPattern": "GRASS",
+    "excludeLabelPattern": "^SHOP",
+    "snapDistance": 0.05,
+    "gapCloseDistance": 12.0,
+    "labelSnapDistance": 3.0,
+    "siteReachRoadWidths": 6,
+    "areaTolerance": 0.02,
+    "areaWarnTolerance": 0.06
+  },
+  "overrides": "data-src/overrides/dwc-2.label-fixes.json",
+  "output": {
+    "plots": "src/data/generated/dwc-2.plots.json",
+    "site": "src/data/generated/dwc-2.site.json",
+    "report": "scripts/ingest/reports/dwc-2.md"
+  }
+}

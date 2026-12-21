@@ -1,0 +1,76 @@
+{
+  "$source": "Client projects only (from the client's CAD, Excel and layout PDFs). Other projects removed: they came from dholeraworld.com, which is not the client's site.",
+  "$todo": [
+    "TODO(DEMO-REPLACE): Project images are null. Add the client's real photos or renders.",
+    "TODO(DEMO-REPLACE): Dream World City 1: summary and details are placeholders until the client sends its DWG and Excel.",
+    "TODO(DEMO-REPLACE): Confirm DWC-2 highlights with the client."
+  ],
+  "projects": [
+    {
+      "id": "dwc-2",
+      "slug": "dream-world-city-2",
+      "name": "Dream World City - 2",
+      "shortName": "DWC-2",
+      "status": "new-launch",
+      "unitType": "plot",
+      "listed": true,
+      "hasInteractiveLayout": true,
+      "tagline": "Residential plots in Dholera SIR",
+      "summary": "Residential plotted development in Dholera SIR.",
+      "highlights": [
+        "370 residential plots",
+        "Plot sizes 157 to 397 sq. yd.",
+        "9 and 12 metre internal roads",
+        "Community centre and open green spaces"
+      ],
+      "amenityIds": [
+        "community-hall",
+        "open-air-fitness-zone",
+        "outdoor-gym",
+        "residents-pavilion",
+        "landscaped-greens"
+      ],
+      "connectivity": [
+        {
+          "place": "Ahmedabad-Dholera Expressway",
+          "distance": null
+        },
+        {
+          "place": "Dholera International Airport",
+          "distance": null
+        },
+        {
+          "place": "Dedicated Freight Corridor",
+          "distance": null
+        }
+      ],
+      "image": null,
+      "documents": [],
+      "detailsUrl": null
+    },
+    {
+      "id": "dwc-1",
+      "slug": "dream-world-city",
+      "name": "Dream World City",
+      "shortName": "DWC-1",
+      "status": null,
+      "unitType": "plot",
+      "listed": true,
+      "hasInteractiveLayout": false,
+      "tagline": "Residential plots in Dholera SIR",
+      "summary": "Plotted development in Dholera SIR. Details to be added by the client.",
+      "highlights": [],
+      "amenityIds": [
+        "smart-home",
+        "security",
+        "recreation",
+        "solar",
+        "rainwater"
+      ],
+      "connectivity": [],
+      "image": null,
+      "documents": [],
+      "detailsUrl": null
+    }
+  ]
+}

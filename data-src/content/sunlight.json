@@ -1,0 +1,16 @@
+{
+  "$comment": "Sunlight study for Dholera SIR. Latitude from the brief (22.25° N); longitude of the Dholera SIR activation area. Times are IST.",
+  "latitude": 22.25,
+  "longitude": 72.19,
+  "utcOffsetMinutes": 330,
+  "startHour": 6,
+  "endHour": 18,
+  "defaultHour": 10.5,
+  "stepMinutes": 15,
+  "seasons": [
+    { "id": "summer", "label": "21 Jun", "date": "2026-06-21" },
+    { "id": "equinox", "label": "21 Mar", "date": "2026-03-21" },
+    { "id": "winter", "label": "21 Dec", "date": "2026-12-21" }
+  ],
+  "defaultSeason": "winter"
+}

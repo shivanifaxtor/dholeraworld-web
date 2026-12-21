@@ -1,0 +1,56 @@
+{
+  "$source": "Public facts about Dholera SIR, in our own words. Project distances to be provided by the client.",
+  "$todo": [
+    "TODO(DEMO-REPLACE): Coordinates and distances to landmarks are missing. Get the exact location pin and distances from the client."
+  ],
+  "title": "Dholera SIR",
+  "summary": "Dream World City - 2 is in Dholera SIR, part of the Delhi-Mumbai Industrial Corridor.",
+  "coordinates": null,
+  "mapUrl": null,
+  "landmarks": [
+    {
+      "name": "Ahmedabad-Dholera Expressway",
+      "category": "road",
+      "description": null,
+      "distance": null
+    },
+    {
+      "name": "Dholera International Airport",
+      "category": "airport",
+      "description": "Greenfield airport at Navagam; two runways of 3,200 m and 4,000 m.",
+      "distance": null
+    },
+    {
+      "name": "Tata Semiconductor Plant",
+      "category": "industry",
+      "description": null,
+      "distance": null
+    },
+    {
+      "name": "Tata Solar Park",
+      "category": "industry",
+      "description": null,
+      "distance": null
+    },
+    {
+      "name": "Dedicated Freight Corridor",
+      "category": "rail",
+      "description": null,
+      "distance": null
+    }
+  ],
+  "facts": [
+    {
+      "value": "22.5 sq km",
+      "label": "Activation Zone"
+    },
+    {
+      "value": "72 km",
+      "label": "Roads in the Activation Zone, 12 m to 70 m wide"
+    },
+    {
+      "value": "1.5 million",
+      "label": "Passengers a year in airport phase 1"
+    }
+  ]
+}

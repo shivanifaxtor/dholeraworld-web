@@ -1,0 +1,401 @@
+{
+  "$source": "Placeholder company details until the client provides them. dholeraworld.com is NOT the client's site: used only as a design reference, no data copied.",
+  "$todo": [
+    "TODO(DEMO-REPLACE): Contact: phone, email, WhatsApp and office addresses are placeholders. Replace with the client's real details.",
+    "TODO(DEMO-REPLACE): Social links are empty. Add the client's real profiles.",
+    "TODO(DEMO-REPLACE): brand.legalName and seo.siteUrl (example.com) are placeholders.",
+    "TODO(DEMO-REPLACE): About: body text and stats are placeholders. Get the company story and numbers from the client.",
+    "TODO(DEMO-REPLACE): Enquiry form runs in demo mode (pop-up, nothing saved) until SMTP or the ERP API is set in the environment."
+  ],
+  "brand": {
+    "name": "Dholera World",
+    "legalName": "Dholera World",
+    "tagline": "A Smart Move",
+    "logo": {
+      "src": "/brand/dw-logo.png",
+      "alt": "Dholera World",
+      "width": 338,
+      "height": 182
+    },
+    "icons": {
+      "favicon": "/brand/dw-favicon.ico",
+      "icon": "/brand/dw-icon.png",
+      "apple": "/brand/dw-apple-icon.png"
+    },
+    "color": "#b65033"
+  },
+  "seo": {
+    "title": "Dholera World | Residential plots in Dholera SIR",
+    "description": "Dream World City - 2: residential plots in Dholera SIR. See the live plot layout and ask for a price.",
+    "siteUrl": "https://example.com"
+  },
+  "contact": {
+    "$comment": "PLACEHOLDER: replace with the client's real contact details.",
+    "phones": [
+      {
+        "label": "Phone (to be added)",
+        "number": "+91 XXXXX XXXXX",
+        "href": "#enquiry"
+      }
+    ],
+    "email": "contact@example.com",
+    "whatsapp": null,
+    "offices": [
+      {
+        "label": "Office",
+        "address": "Office address to be added",
+        "mapUrl": null
+      }
+    ]
+  },
+  "social": [],
+  "navigation": [
+    {
+      "label": "Explore 3D",
+      "href": "#hero"
+    },
+    {
+      "label": "About",
+      "href": "#about"
+    },
+    {
+      "label": "Projects",
+      "href": "#projects"
+    },
+    {
+      "label": "Approvals",
+      "href": "#approvals"
+    },
+    {
+      "label": "Why Dholera",
+      "href": "#location"
+    },
+    {
+      "label": "Amenities",
+      "href": "#amenities"
+    },
+    {
+      "label": "Contact",
+      "href": "#enquiry"
+    }
+  ],
+  "sections": {
+    "hero": {
+      "eyebrow": "Dholera SIR · Gujarat",
+      "title": "A smart",
+      "subtitle": "Fly over Dream World City - 2, then pick your plot in 3D: size, facing, the road in front and the nearest park, before you visit.",
+      "primaryCta": {
+        "label": "Pick a plot",
+        "href": "#plot-search"
+      },
+      "secondaryCta": {
+        "label": "Book free site visit",
+        "href": "#enquiry"
+      },
+      "projectId": "dwc-2",
+      "titleAccent": "move"
+    },
+    "layout": {
+      "id": "layout",
+      "title": "Live plot layout",
+      "subtitle": "Tap any plot to see its size, facing and status.",
+      "projectId": "dwc-2"
+    },
+    "projects": {
+      "id": "projects",
+      "title": "Introducing our",
+      "subtitle": "Plotted developments in Dholera SIR. Dream World City - 2 is live in the 3D view above.",
+      "accent": "projects"
+    },
+    "approvals": {
+      "id": "approvals",
+      "title": "Approvals",
+      "subtitle": "Clearances for our projects."
+    },
+    "amenities": {
+      "id": "amenities",
+      "title": "Amenities at",
+      "subtitle": "Planned for the families who will live here.",
+      "projectId": "dwc-2",
+      "accent": "Dream World City - 2"
+    },
+    "location": {
+      "id": "location",
+      "title": "Why invest in",
+      "subtitle": "India's first greenfield smart city, on the Delhi-Mumbai Industrial Corridor: industry, roads and an airport are coming up ahead of the population.",
+      "accent": "Dholera SIR?"
+    },
+    "enquiry": {
+      "id": "enquiry",
+      "title": "Let's find your",
+      "subtitle": "Leave your number and our team will call you back with prices and availability.",
+      "accent": "piece of Dholera"
+    },
+    "explore": {
+      "id": "explore",
+      "title": "Explore Dholera World",
+      "subtitle": "Fly over the site, pick a plot and see how the sun moves across it through the day.",
+      "steps": [
+        {
+          "id": "city",
+          "number": "01",
+          "label": "Smart City",
+          "title": "Fly over the site",
+          "subtitle": "A flight over Dream World City - 2, built from the sanctioned layout."
+        },
+        {
+          "id": "plots",
+          "number": "02",
+          "label": "Pick a Plot",
+          "title": "Pick a plot",
+          "subtitle": "Tap any plot to see its size, facing and status."
+        },
+        {
+          "id": "sunlight",
+          "number": "03",
+          "label": "Sunlight study",
+          "title": "Sunlight study",
+          "subtitle": "Move the slider to see where the sun is and where shadows fall at Dholera's latitude."
+        }
+      ]
+    },
+    "about": {
+      "id": "about",
+      "eyebrow": "About us",
+      "title": "Building Dholera's tomorrow with",
+      "accent": "vision and values",
+      "subtitle": "Company introduction to be added by the client."
+    },
+    "pillars": {
+      "id": "pillars",
+      "title": "The four pillars of",
+      "accent": "our work",
+      "subtitle": "What we hold ourselves to with every family and investor who chooses us."
+    },
+    "visit": {
+      "id": "visit",
+      "title": "See it yourself.",
+      "accent": "Visit the site with us.",
+      "subtitle": "Book a free site visit: our team meets you at Dream World City - 2 and walks you through the plots you shortlisted in 3D.",
+      "steps": [
+        "Shortlist plots in 3D",
+        "Pick a date that suits you",
+        "Walk the site with our team"
+      ],
+      "cta": {
+        "label": "Book free site visit",
+        "href": "#enquiry"
+      }
+    }
+  },
+  "about": {
+    "$comment": "PLACEHOLDER: company story and stats to be provided by the client.",
+    "body": [
+      "Company introduction to be added by the client."
+    ],
+    "stats": [],
+    "pillars": [
+      {
+        "title": "Quality of life",
+        "icon": "home",
+        "body": "Planned layouts with wide internal roads, parks and a community centre, made for everyday living."
+      },
+      {
+        "title": "Wealth creation",
+        "icon": "trending-up",
+        "body": "Early entry into a planned industrial city, ahead of the infrastructure coming up around it."
+      },
+      {
+        "title": "Trust",
+        "icon": "shield-check",
+        "body": "Plot sizes as per the sanctioned layout, and a team to walk you through each step."
+      },
+      {
+        "title": "Opportunity",
+        "icon": "compass",
+        "body": "A place in Dholera SIR on the Delhi-Mumbai Industrial Corridor, near the expressway and the new airport."
+      }
+    ]
+  },
+  "labels": {
+    "askForPrice": "Ask for price",
+    "loading": "Loading…",
+    "enquireNow": "Enquire now",
+    "callNow": "Call Now",
+    "downloadBrochure": "Download brochure",
+    "viewLayout": "View layout",
+    "plotNo": "Plot no.",
+    "area": "Area",
+    "sqYd": "sq. yd.",
+    "facing": "Facing",
+    "surveyNo": "Survey no.",
+    "status": "Status",
+    "preferredLocation": "Preferred location",
+    "layoutAsOf": "Layout as of",
+    "notOnMap": "Location on the layout coming soon",
+    "statuses": {
+      "Available": "Available",
+      "Hold": "On hold",
+      "Sold": "Booked"
+    },
+    "facings": {
+      "North": "North",
+      "South": "South",
+      "East": "East",
+      "West": "West"
+    },
+    "viewDetails": "View details",
+    "skipToContent": "Skip to content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "toggleTheme": "Switch between light and dark theme",
+    "close": "Close",
+    "sqM": "sq. m",
+    "totalPlots": "Plots",
+    "availableNow": "Available now",
+    "plotSizes": "Plot sizes",
+    "searchPlot": "Find a plot",
+    "searchPlaceholder": "Plot no., e.g. 45",
+    "noMatch": "No plot with that number",
+    "filterStatus": "Status",
+    "filterFacing": "Facing",
+    "all": "All",
+    "plotsMatch": "{count} plots match",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "resetView": "Show whole layout",
+    "mapHint": "Drag to move. Pinch, or use + and −, to zoom.",
+    "mapDescription": "Site plan of {project} with {count} plots. Use the search box to find a plot by number.",
+    "selectPlotPrompt": "Tap a plot on the layout, or search by number, to see its details.",
+    "nearby": "Nearby",
+    "offices": "Our offices",
+    "getDirections": "Get directions",
+    "projectStatuses": {
+      "new-launch": "New launch",
+      "ongoing": "Ongoing",
+      "completed": "Completed",
+      "sold-out": "Sold out",
+      "upcoming": "Upcoming"
+    },
+    "form": {
+      "name": "Full name",
+      "phone": "Mobile number",
+      "email": "Email",
+      "message": "Message",
+      "optional": "optional",
+      "intent": "I would like to",
+      "intents": {
+        "price": "Know the price",
+        "site-visit": "Book a site visit",
+        "general": "Ask something else"
+      },
+      "removePlot": "Remove plot",
+      "submit": "Send enquiry",
+      "submitting": "Sending…",
+      "successTitle": "Thank you, we have your enquiry",
+      "successBody": "Our team will call you shortly. Your reference is {reference}.",
+      "error": "We could not send your enquiry right now. Please call us on {phone}.",
+      "consent": "By sending this form you agree to be contacted about this project.",
+      "errors": {
+        "name": "Please enter your name.",
+        "phone": "Enter a 10-digit Indian mobile number.",
+        "email": "Enter a valid email address, or leave it empty.",
+        "message": "Please keep the message under 1,000 characters."
+      },
+      "phoneHint": "We will call you on this number.",
+      "placeholders": {
+        "name": "e.g. Rahul Sharma",
+        "phone": "e.g. 98765 43210",
+        "email": "e.g. name@email.com",
+        "message": "e.g. I am interested in a 200 sq. yd. east-facing plot."
+      },
+      "demoNotice": {
+        "title": "Demo only",
+        "body": "This is a demo website. Your details were not saved or sent anywhere.",
+        "close": "Okay"
+      }
+    },
+    "navPrimary": "Main",
+    "navFooter": "Footer",
+    "social": {
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "youtube": "YouTube",
+      "linkedin": "LinkedIn"
+    },
+    "explore": {
+      "steps": "Explore steps",
+      "loading3d": "Loading 3D view…",
+      "no3d": "Your browser cannot show the 3D view. Here is the site plan instead.",
+      "play": "Play flight",
+      "pause": "Pause flight",
+      "dragHint": "Drag to look around · pinch or scroll to zoom",
+      "flyoverDescription": "3D flight over the site plan of {project}.",
+      "sunDescription": "3D view of {project} with the sun at {time}.",
+      "time": "Time of day",
+      "season": "Date",
+      "sunUp": "Sun {elevation}° above the horizon, {direction}",
+      "sunDown": "Sun below the horizon",
+      "directions": {
+        "N": "north",
+        "NE": "north-east",
+        "E": "east",
+        "SE": "south-east",
+        "S": "south",
+        "SW": "south-west",
+        "W": "west",
+        "NW": "north-west"
+      },
+      "north": "N"
+    },
+    "viewer": {
+      "region": "3D view of Dream World City - 2",
+      "liveInventory": "Live inventory",
+      "plotsCount": "{count} plots",
+      "onlyAvailable": "Only available",
+      "skipIntro": "Skip intro",
+      "replayIntro": "Replay flight",
+      "hint": "Drag to orbit · Scroll to zoom · Click a plot",
+      "hintTouch": "Two fingers to move the view · Tap a plot",
+      "tooltip": "Plot {number} · {area} sq yd",
+      "dimensions": "Dimensions",
+      "dimensionsValue": "{width} × {depth} m",
+      "dimensionsFeet": "approx. {width} × {depth} ft",
+      "road": "Road",
+      "roadValue": "{width} m wide",
+      "roadMark": "{width} m road",
+      "homeBuilt": "Home built",
+      "underConstruction": "Under construction",
+      "onPlot": "On the plot",
+      "vacant": "Not built yet",
+      "homesSummary": "{built} homes built · {building} under construction",
+      "roadNote": "in front of the plot",
+      "park": "Nearest park",
+      "parkValue": "{distance} m",
+      "parkNext": "Next to the park",
+      "parkNote": "walking distance",
+      "bookVisit": "Book site visit",
+      "sampleVilla": "Sample villa",
+      "gate": "Entrance gate",
+      "community": "Community centre",
+      "zone": "Survey {zone}",
+      "northUp": "North up",
+      "resetView": "Reset view",
+      "description": "Interactive 3D model of {project}: plots coloured by status, roads, greens, the entrance gate and the community centre. Use the plot search to pick a plot without the 3D view.",
+      "sunlight": "Sunlight",
+      "zones": "Survey zones",
+      "roads": "Internal roads",
+      "drone": "Drone 360°",
+      "droneStop": "Stop drone",
+      "playSun": "Play the day",
+      "pauseSun": "Pause the day",
+      "nearby": "Nearby",
+      "distanceM": "{distance} m",
+      "distanceKm": "{distance} km"
+    }
+  },
+  "footer": {
+    "note": "Plot sizes are as per the sanctioned layout. Prices on request.",
+    "links": []
+  }
+}
