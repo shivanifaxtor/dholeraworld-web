@@ -7,7 +7,7 @@ import { usePlotParam } from "@/hooks/use-plot-param";
 import { useMediaQuery, useReducedMotion } from "@/hooks/use-media-query";
 import { isPreferredLocation } from "@/lib/data/units";
 import { formatArea, sqYdToSqM } from "@/lib/format/area";
-import { formatHour, localInstant, sunDirection, sunPosition } from "@/lib/solar";
+import { formatHour, localInstant, sunDirection, sunPosition, daylightHours } from "@/lib/solar";
 import { fill } from "@/lib/text";
 import { cn } from "@/lib/utils";
 import { hasWebGL } from "@/lib/webgl";
@@ -56,7 +56,13 @@ export function HeroViewer({ site3d, units, projectName, hero, sunlight, labels,
   const [command, setCommand] = useState<CameraCommand | null>(null);
   const [introRun, setIntroRun] = useState(1);
   const [flying, setFlying] = useState(!reducedMotion);
-  const [hour, setHour] = useState(hero.sunHour ?? sunlight.defaultHour);
+  const season = sunlight.seasons.find((s) => s.id === sunlight.defaultSeason) ?? sunlight.seasons[0];
+  // The slider runs from that day's real sunrise to sunset at the site (startHour/endHour are only a fallback).
+  const day = useMemo(
+    () => daylightHours(season.date, sunlight.latitude, sunlight.longitude, sunlight.utcOffsetMinutes, sunlight.stepMinutes, { start: sunlight.startHour, end: sunlight.endHour }),
+    [season.date, sunlight],
+  );
+  const [hour, setHour] = useState(() => Math.min(day.end, Math.max(day.start, hero.sunHour ?? sunlight.defaultHour)));
   const [sunPlaying, setSunPlaying] = useState(false);
   const compassRef = useRef<HTMLSpanElement>(null);
 
@@ -81,14 +87,14 @@ export function HeroViewer({ site3d, units, projectName, hero, sunlight, labels,
   useEffect(() => {
     if (!sunPlaying) return;
     let raf = 0, last = performance.now();
-    const span = sunlight.endHour - sunlight.startHour;
+    const span = day.end - day.start;
     const tick = (now: number) => {
       const dt = (now - last) / 1000;
       last = now;
       let done = false;
       setHour((h) => {
-        const next = Math.min(sunlight.endHour, (h >= sunlight.endHour ? sunlight.startHour : h) + (span / 12) * dt);
-        done = next >= sunlight.endHour;
+        const next = Math.min(day.end, (h >= day.end ? day.start : h) + (span / 12) * dt);
+        done = next >= day.end;
         return next;
       });
       if (done) setSunPlaying(false);
@@ -96,7 +102,7 @@ export function HeroViewer({ site3d, units, projectName, hero, sunlight, labels,
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [sunPlaying, sunlight.startHour, sunlight.endHour]);
+  }, [sunPlaying, day.start, day.end]);
   const rootRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(true);
   const [sceneReady, setSceneReady] = useState(false);
@@ -129,7 +135,6 @@ export function HeroViewer({ site3d, units, projectName, hero, sunlight, labels,
     [setSelectedId, villaId],
   );
 
-  const season = sunlight.seasons.find((s) => s.id === sunlight.defaultSeason) ?? sunlight.seasons[0];
   const sun = useMemo(() => {
     const pos = sunPosition(localInstant(season.date, hour, sunlight.utcOffsetMinutes), sunlight.latitude, sunlight.longitude);
     return { direction: sunDirection(pos), elevation: pos.elevation };
@@ -450,18 +455,18 @@ export function HeroViewer({ site3d, units, projectName, hero, sunlight, labels,
         )}
         <label className="flex items-center gap-3 text-xs text-muted-foreground">
           <span className="sr-only">{labels.explore.time}</span>
-          {formatHour(sunlight.startHour)}
+          {formatHour(day.start)}
           <input
             type="range"
-            min={sunlight.startHour}
-            max={sunlight.endHour}
+            min={day.start}
+            max={day.end}
             step={sunlight.stepMinutes / 60}
             value={hour}
             onChange={(e) => { setSunPlaying(false); setHour(Number(e.target.value)); }}
             aria-valuetext={formatHour(hour)}
             className="viewer-range w-36 lg:w-48"
           />
-          {formatHour(sunlight.endHour)}
+          {formatHour(day.end)}
         </label>
         <span className="tabular w-[4.5rem] text-right text-sm font-semibold">{formatHour(hour)}</span>
       </div>

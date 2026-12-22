@@ -40,6 +40,37 @@ export function localInstant(date: string, hour: number, utcOffsetMinutes: numbe
   return new Date(Date.UTC(y, m - 1, d) + (hour * 60 - utcOffsetMinutes) * 60_000);
 }
 
+/**
+ * Local sunrise and sunset (decimal hours) for a date, found where the sun's
+ * centre is 0.833° below the horizon (standard refraction + disc), searched with
+ * the same model as sunPosition so the slider and the shadows always agree.
+ * Rounded inwards to `stepMinutes`. Falls back to `fallback` near the poles.
+ */
+export function daylightHours(
+  date: string,
+  latitude: number,
+  longitude: number,
+  utcOffsetMinutes: number,
+  stepMinutes = 15,
+  fallback: { start: number; end: number } = { start: 6, end: 18 },
+): { start: number; end: number } {
+  const elev = (h: number) => sunPosition(localInstant(date, h, utcOffsetMinutes), latitude, longitude).elevation + 0.833;
+  const cross = (lo: number, hi: number, rising: boolean) => {
+    if (rising ? !(elev(lo) < 0 && elev(hi) > 0) : !(elev(lo) > 0 && elev(hi) < 0)) return null;
+    for (let i = 0; i < 40; i++) {
+      const mid = (lo + hi) / 2;
+      if (elev(mid) > 0 === rising) hi = mid;
+      else lo = mid;
+    }
+    return (lo + hi) / 2;
+  };
+  const rise = cross(0, 12, true);
+  const set = cross(12, 24, false);
+  if (rise == null || set == null) return fallback;
+  const step = stepMinutes / 60;
+  return { start: Math.ceil(rise / step) * step, end: Math.floor(set / step) * step };
+}
+
 /** Unit vector toward the sun in scene axes: x east, y up, -z north. */
 export function sunDirection({ azimuth, elevation }: SunPosition): [number, number, number] {
   const a = azimuth * RAD;
