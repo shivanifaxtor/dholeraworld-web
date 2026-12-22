@@ -630,14 +630,20 @@ function CameraRig({
     dir.normalize().multiplyScalar(58);
     flyTo(f.clone().add(dir).setY(52), f.clone());
   };
+  /** The visitor takes over: stop the intro flight or drone lap right away. */
+  const stopTour = () => {
+    const a = anim.current;
+    if (!a || (a.kind !== "intro" && a.kind !== "orbit")) return;
+    anim.current = null;
+    controls.current?.update();
+    if (a.kind === "orbit" && !a.afterIntro) onDroneEnd();
+    else onIntroEnd();
+  };
   useEffect(() => {
     focusRef.current = focus;
-    const k = anim.current?.kind;
-    if (k === "orbit" && focus) {
-      if (!(anim.current as { afterIntro: boolean }).afterIntro) onDroneEnd();
-      else return; // after the intro, see finishIntro
-    }
-    if (k !== "intro" && !(k === "orbit")) flyToFocus();
+    // Picking a plot never waits for the tour: stop it and fly to the plot.
+    if (focus) stopTour();
+    flyToFocus();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focus]);
 
@@ -652,6 +658,7 @@ function CameraRig({
   useEffect(() => {
     const c = controls.current;
     if (!command || !c) return;
+    stopTour();
     if (command.kind === "reset") return flyTo(curves.home.pos.clone(), curves.home.look.clone());
     if (command.kind === "plots") {
       // Down over the plots, from the side the camera is on, close enough to read the tiles.
@@ -676,7 +683,8 @@ function CameraRig({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [droneOn]);
 
-  // Touch: one finger scrolls the page, two fingers move the view.
+  // Touch: a sideways swipe turns the view (full 360°), an up/down swipe still
+  // scrolls the page, and two fingers zoom and move.
   useEffect(() => {
     const coarse = window.matchMedia("(pointer: coarse)").matches;
     if (coarse) gl.domElement.style.touchAction = "pan-y";
@@ -770,16 +778,11 @@ function CameraRig({
       screenSpacePanning={false}
       zoomSpeed={0.9}
       rotateSpeed={lite ? 0.6 : 0.5}
-      touches={{ ONE: undefined as unknown as THREE.TOUCH, TWO: THREE.TOUCH.DOLLY_ROTATE }}
+      touches={{ ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN }}
       onStart={() => {
-        // The user takes over: a drag ends a fly-to or the drone orbit (not the intro).
-        const a = anim.current;
-        if (a?.kind === "fly") anim.current = null;
-        if (a?.kind === "orbit") {
-          anim.current = null;
-          if (a.afterIntro) finishIntro();
-          else onDroneEnd();
-        }
+        // The user takes over: any drag, swipe or scroll ends a fly-to, the intro or the drone lap.
+        if (anim.current?.kind === "fly") anim.current = null;
+        else stopTour();
       }}
     />
   );
@@ -803,7 +806,6 @@ export default function ViewerScene(props: ViewerSceneProps) {
   const plotGeo = useMemo(() => buildPlots(units.filter((u) => u.geometry), site.centre), [units, site.centre]);
   useEffect(() => () => { plotGeo.geometry.dispose(); plotGeo.edges.dispose(); }, [plotGeo]);
   const radius = useMemo(() => buildSurfacesRadius(site), [site]);
-  const [introDone, setIntroDone] = useState(props.introRun === 0);
   const selected = plotGeo.plots.find((p) => p.unit.id === props.selectedId) ?? null;
   const villaPlot = plotGeo.plots.find((p) => p.unit.id === props.villaId) ?? null;
   const showcase = useMemo(() => {
@@ -858,7 +860,8 @@ export default function ViewerScene(props: ViewerSceneProps) {
       <Environment sun={sun} radius={radius} lite={lite} />
       <Ground radius={radius} />
       <SiteSurfaces site={siteForTrees} projectName={props.projectName} lite={lite} />
-      <StatusPlots {...props} g={plotGeo} interactive={introDone} />
+      {/* Plots answer clicks even during the intro: a click stops the tour and flies to the plot. */}
+      <StatusPlots {...props} g={plotGeo} interactive />
       <BookedHomes units={units} homes={props.homes ?? []} slots={slots} hideId={villa?.unit.id ?? null} />
       <PlotLabels plots={plotGeo.plots} tile={props.labels.tile} lite={lite} slots={slots} raised={raised} homeIds={homeIds} />
       <Surroundings places={props.places} radius={radius} labels={props.placeLabels} show={!props.selectedId} roadBearings={roadBearings} />
@@ -881,7 +884,7 @@ export default function ViewerScene(props: ViewerSceneProps) {
         droneOn={props.droneOn}
         onDroneEnd={props.onDroneEnd}
         introRun={props.introRun}
-        onIntroEnd={() => { setIntroDone(true); props.onIntroEnd(); }}
+        onIntroEnd={props.onIntroEnd}
         focus={selected ? selected.centre : null}
         showcase={showcase}
         command={props.command}
