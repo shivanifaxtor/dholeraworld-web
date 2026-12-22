@@ -325,7 +325,7 @@ export function HeroViewer({ site3d, units, projectName, hero, sunlight, labels,
         <aside
           data-label-avoid
           aria-label={`${labels.plotNo} ${selected.number}`}
-          className="viewer-glass viewer-glass-solid absolute inset-x-0 bottom-0 z-30 max-h-[60svh] overflow-y-auto overscroll-contain rounded-t-3xl px-4 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-6 lg:inset-x-auto lg:top-28 lg:right-6 lg:bottom-6 lg:max-h-none lg:w-[24rem] lg:rounded-3xl"
+          className="viewer-glass viewer-glass-solid absolute inset-x-0 bottom-0 z-30 max-h-[60svh] overflow-y-auto overscroll-contain rounded-t-3xl px-4 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-5 lg:inset-x-auto lg:top-28 lg:right-6 lg:bottom-auto lg:max-h-[calc(100%-8.5rem)] lg:w-[24rem] lg:rounded-3xl"
         >
           <button
             type="button"
@@ -363,7 +363,7 @@ export function HeroViewer({ site3d, units, projectName, hero, sunlight, labels,
             <span className="tabular font-semibold text-foreground">{formatArea(selected.areaSqYd)}</span> {labels.sqYd} · {labels.facings[selected.facing]}
             {facts && <> · <span className="tabular">{fill(v.dimensionsValue, { width: facts.widthM.toFixed(1), depth: facts.depthM.toFixed(1) })}</span></>}
           </p>
-          <dl className={cn("mt-5 divide-y divide-foreground/10 rounded-2xl border border-foreground/10 text-sm", !sheetExpanded && "max-lg:hidden")}>
+          <dl className={cn("mt-4 divide-y divide-foreground/10 rounded-2xl border border-foreground/10 text-sm", !sheetExpanded && "max-lg:hidden")}>
             <Row k={labels.area} v={<><span className="tabular">{formatArea(selected.areaSqYd)}</span> {labels.sqYd}</>} sub={<><span className="tabular">{formatArea(sqYdToSqM(selected.areaSqYd))}</span> {labels.sqM}</>} />
             {facts && (
               <Row
@@ -378,7 +378,7 @@ export function HeroViewer({ site3d, units, projectName, hero, sunlight, labels,
             {facts?.parkM != null && <Row k={v.park} v={parkText(facts.parkM)} sub={v.parkNote} />}
             <Row k={labels.surveyNo} v={<span className="tabular">{selected.surveyNos.join(", ")}</span>} />
           </dl>
-          <div className="mt-3 grid gap-2 lg:mt-5">
+          <div className="mt-3 grid gap-2 lg:mt-4">
             <div className="grid grid-cols-2 gap-2 lg:grid-cols-1">
               <Button asChild size="lg">
                 <a href={enquiryHref}>{labels.askForPrice}</a>
@@ -491,7 +491,7 @@ export function HeroViewer({ site3d, units, projectName, hero, sunlight, labels,
 
 function Row({ k, v, sub }: { k: string; v: React.ReactNode; sub?: React.ReactNode }) {
   return (
-    <div className="flex items-start justify-between gap-4 px-4 py-3">
+    <div className="flex items-start justify-between gap-4 px-4 py-2">
       <dt className="text-muted-foreground">{k}</dt>
       <dd className="text-right font-medium">
         {v}

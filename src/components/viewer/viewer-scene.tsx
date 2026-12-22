@@ -683,11 +683,12 @@ function CameraRig({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [droneOn]);
 
-  // Touch: a sideways swipe turns the view (full 360°), an up/down swipe still
-  // scrolls the page, and two fingers zoom and move.
+  // Touch works like a map app: one finger drags the map to other plots,
+  // two fingers pinch to zoom and twist/drag to turn the view (full 360°).
+  // The page still scrolls from the header, inventory bar and headline.
   useEffect(() => {
     const coarse = window.matchMedia("(pointer: coarse)").matches;
-    if (coarse) gl.domElement.style.touchAction = "pan-y";
+    if (coarse) gl.domElement.style.touchAction = "none";
   }, [gl]);
 
   useFrame(({ clock }, dt) => {
@@ -775,10 +776,13 @@ function CameraRig({
       maxPolarAngle={THREE.MathUtils.degToRad(78)}
       minPolarAngle={THREE.MathUtils.degToRad(12)}
       enablePan
+      panSpeed={lite ? 1.2 : 1}
       screenSpacePanning={false}
       zoomSpeed={0.9}
       rotateSpeed={lite ? 0.6 : 0.5}
-      touches={{ ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN }}
+      // Mouse works like a map: drag to move to other plots, right-drag to turn, scroll to zoom.
+      mouseButtons={{ LEFT: THREE.MOUSE.PAN, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.ROTATE }}
+      touches={{ ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_ROTATE }}
       onStart={() => {
         // The user takes over: any drag, swipe or scroll ends a fly-to, the intro or the drone lap.
         if (anim.current?.kind === "fly") anim.current = null;
