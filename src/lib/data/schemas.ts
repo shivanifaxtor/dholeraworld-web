@@ -218,6 +218,9 @@ export const SiteConfig = z.object({
     getDirections: z.string(),
     /** Full-screen 3D viewer in the hero. Placeholders in {braces}. */
     viewer: z.object({
+      /** Mobile plot sheet: expand / collapse the full details. */
+      moreDetails: z.string(),
+      lessDetails: z.string(),
       region: z.string(),
       liveInventory: z.string(),
       /** "{count}" */

@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
-import { Compass, Home, Pause, Plane, Square, Minus, Play, Plus, RotateCcw, Search, SkipForward, Star, Sun, X } from "lucide-react";
+import { ChevronDown, ChevronUp, Compass, Home, Pause, Plane, Square, Minus, Play, Plus, RotateCcw, Search, SkipForward, Star, Sun, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { usePlotParam } from "@/hooks/use-plot-param";
 import { useMediaQuery, useReducedMotion } from "@/hooks/use-media-query";
@@ -50,6 +50,8 @@ export function HeroViewer({ site3d, units, projectName, hero, sunlight, labels,
   const [onlyAvailable, setOnlyAvailable] = useState(false);
   const [query, setQuery] = useState("");
   const [villaId, setVillaId] = useState<string | null>(null);
+  // Mobile: the plot sheet opens small (peek) so the 3D stays visible; expand for full details.
+  const [sheetExpanded, setSheetExpanded] = useState(false);
   const [droneOn, setDroneOn] = useState(false);
   const [command, setCommand] = useState<CameraCommand | null>(null);
   const [introRun, setIntroRun] = useState(1);
@@ -122,6 +124,7 @@ export function HeroViewer({ site3d, units, projectName, hero, sunlight, labels,
     (id: string | null) => {
       setSelectedId(id);
       if (id !== villaId) setVillaId(null);
+      setSheetExpanded(false);
     },
     [setSelectedId, villaId],
   );
@@ -251,7 +254,7 @@ export function HeroViewer({ site3d, units, projectName, hero, sunlight, labels,
 
       {/* Scrims keep the copy readable over a bright scene */}
       {/* Theme-coloured scrims: ivory in light mode, charcoal in dark, so the copy always has contrast. */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,color-mix(in_oklab,var(--background)_88%,transparent)_0%,color-mix(in_oklab,var(--background)_55%,transparent)_34%,transparent_60%)] max-lg:bg-[linear-gradient(0deg,color-mix(in_oklab,var(--background)_94%,transparent)_0%,color-mix(in_oklab,var(--background)_55%,transparent)_48%,transparent_72%)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,color-mix(in_oklab,var(--background)_88%,transparent)_0%,color-mix(in_oklab,var(--background)_55%,transparent)_34%,transparent_60%)] max-lg:bg-[linear-gradient(0deg,color-mix(in_oklab,var(--background)_92%,transparent)_0%,color-mix(in_oklab,var(--background)_50%,transparent)_38%,transparent_58%)]" />
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-background/50 to-transparent" />
 
       {/* Inventory bar */}
@@ -322,13 +325,21 @@ export function HeroViewer({ site3d, units, projectName, hero, sunlight, labels,
         <aside
           data-label-avoid
           aria-label={`${labels.plotNo} ${selected.number}`}
-          className="viewer-glass viewer-glass-solid absolute inset-x-0 bottom-0 z-30 max-h-[72svh] overflow-y-auto rounded-t-3xl p-5 sm:p-6 lg:inset-x-auto lg:top-28 lg:right-6 lg:bottom-6 lg:max-h-none lg:w-[24rem] lg:rounded-3xl"
+          className="viewer-glass viewer-glass-solid absolute inset-x-0 bottom-0 z-30 max-h-[60svh] overflow-y-auto overscroll-contain rounded-t-3xl px-4 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-6 lg:inset-x-auto lg:top-28 lg:right-6 lg:bottom-6 lg:max-h-none lg:w-[24rem] lg:rounded-3xl"
         >
-          <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-foreground/25 lg:hidden" aria-hidden />
+          <button
+            type="button"
+            onClick={() => setSheetExpanded((x) => !x)}
+            aria-expanded={sheetExpanded}
+            aria-label={sheetExpanded ? v.lessDetails : v.moreDetails}
+            className="mx-auto mb-1 flex h-6 w-16 items-center justify-center lg:hidden"
+          >
+            <span className="h-1 w-10 rounded-full bg-foreground/25" aria-hidden />
+          </button>
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="text-xs font-semibold text-gold">{projectName}</p>
-              <h2 className="font-heading text-3xl">
+              <h2 className="font-heading text-2xl sm:text-3xl">
                 {labels.plotNo} <span className="tabular">{selected.number}</span>
               </h2>
             </div>
@@ -347,7 +358,12 @@ export function HeroViewer({ site3d, units, projectName, hero, sunlight, labels,
               </span>
             )}
           </div>
-          <dl className="mt-5 divide-y divide-foreground/10 rounded-2xl border border-foreground/10 text-sm">
+          {/* Mobile peek: the key facts in one line */}
+          <p className={cn("mt-2 text-sm text-muted-foreground lg:hidden", sheetExpanded && "hidden")}>
+            <span className="tabular font-semibold text-foreground">{formatArea(selected.areaSqYd)}</span> {labels.sqYd} · {labels.facings[selected.facing]}
+            {facts && <> · <span className="tabular">{fill(v.dimensionsValue, { width: facts.widthM.toFixed(1), depth: facts.depthM.toFixed(1) })}</span></>}
+          </p>
+          <dl className={cn("mt-5 divide-y divide-foreground/10 rounded-2xl border border-foreground/10 text-sm", !sheetExpanded && "max-lg:hidden")}>
             <Row k={labels.area} v={<><span className="tabular">{formatArea(selected.areaSqYd)}</span> {labels.sqYd}</>} sub={<><span className="tabular">{formatArea(sqYdToSqM(selected.areaSqYd))}</span> {labels.sqM}</>} />
             {facts && (
               <Row
@@ -362,20 +378,38 @@ export function HeroViewer({ site3d, units, projectName, hero, sunlight, labels,
             {facts?.parkM != null && <Row k={v.park} v={parkText(facts.parkM)} sub={v.parkNote} />}
             <Row k={labels.surveyNo} v={<span className="tabular">{selected.surveyNos.join(", ")}</span>} />
           </dl>
-          <div className="mt-5 grid gap-2">
-            <Button asChild size="lg">
-              <a href={enquiryHref}>{labels.askForPrice}</a>
-            </Button>
-            <div className="grid grid-cols-2 gap-2">
-              <Button asChild variant="glass" size="lg">
-                <a href={enquiryHref}>{v.bookVisit}</a>
+          <div className="mt-3 grid gap-2 lg:mt-5">
+            <div className="grid grid-cols-2 gap-2 lg:grid-cols-1">
+              <Button asChild size="lg">
+                <a href={enquiryHref}>{labels.askForPrice}</a>
               </Button>
-              <Button variant="glass" size="lg" aria-pressed={villaId === selected.id} onClick={() => setVillaId(villaId === selected.id ? null : selected.id)}>
+              <Button
+                variant="glass"
+                size="lg"
+                className="lg:hidden"
+                aria-pressed={villaId === selected.id}
+                onClick={() => {
+                  // Mobile: shrink the sheet so the sample villa is visible.
+                  setSheetExpanded(false);
+                  setVillaId(villaId === selected.id ? null : selected.id);
+                }}
+              >
                 <Home aria-hidden /> {v.sampleVilla}
               </Button>
             </div>
+            <div className={cn("grid grid-cols-2 gap-2", !sheetExpanded && "max-lg:hidden")}>
+              <Button asChild variant="glass" size="lg" className="max-lg:col-span-2">
+                <a href={enquiryHref}>{v.bookVisit}</a>
+              </Button>
+              <Button variant="glass" size="lg" className="max-lg:hidden" aria-pressed={villaId === selected.id} onClick={() => setVillaId(villaId === selected.id ? null : selected.id)}>
+                <Home aria-hidden /> {v.sampleVilla}
+              </Button>
+            </div>
+            <Button type="button" variant="ghost" size="sm" className="lg:hidden" onClick={() => setSheetExpanded((x) => !x)} aria-expanded={sheetExpanded}>
+              {sheetExpanded ? <ChevronDown aria-hidden /> : <ChevronUp aria-hidden />} {sheetExpanded ? v.lessDetails : v.moreDetails}
+            </Button>
           </div>
-          {demo && <p className="mt-4 text-xs text-muted-foreground">{demo.notice}</p>}
+          {demo && <p className={cn("mt-4 text-xs text-muted-foreground", !sheetExpanded && "max-lg:hidden")}>{demo.notice}</p>}
         </aside>
       )}
 
